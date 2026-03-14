@@ -10,11 +10,11 @@ Gem::Specification.new do |spec|
   spec.license       = 'MIT'
 
   spec.summary       = 'Cognitive mycelium LEX — underground knowledge network ' \
-                        'connecting disparate cognitive domains'
+                       'connecting disparate cognitive domains'
   spec.description   = 'Models a mycelial network beneath conscious awareness: ' \
-                        'hyphae connect disparate knowledge domains, nutrients ' \
-                        '(insights) flow through the network, and fruiting bodies ' \
-                        '(creative breakthroughs) emerge at the surface.'
+                       'hyphae connect disparate knowledge domains, nutrients ' \
+                       '(insights) flow through the network, and fruiting bodies ' \
+                       '(creative breakthroughs) emerge at the surface.'
   spec.homepage      = 'https://github.com/LegionIO/lex-cognitive-mycelium'
 
   spec.required_ruby_version = '>= 3.4'

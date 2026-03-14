@@ -50,9 +50,7 @@ module Legion
             validate_capacity!(@fruiting_bodies,
                                Constants::MAX_FRUITING_BODIES, 'fruiting bodies')
             node = fetch_node!(node_id)
-            unless node.fruiting_ready?
-              raise ArgumentError, 'node not ready for fruiting'
-            end
+            raise ArgumentError, 'node not ready for fruiting' unless node.fruiting_ready?
 
             body = FruitingBody.new(
               fruiting_type: fruiting_type, source_node_id: node_id,
@@ -90,15 +88,15 @@ module Legion
 
           def network_report
             {
-              total_nodes:      @nodes.size,
-              total_hyphae:     @hyphae.size,
-              total_fruiting:   @fruiting_bodies.size,
-              active_hyphae:    @hyphae.values.count(&:active?),
-              avg_nutrient:     avg_field(@nodes, :nutrient_level),
-              avg_strength:     avg_field(@hyphae, :strength),
-              fruiting_ready:   @nodes.values.count(&:fruiting_ready?),
-              starving_nodes:   @nodes.values.count(&:starving?),
-              network_health:   network_health_label
+              total_nodes:    @nodes.size,
+              total_hyphae:   @hyphae.size,
+              total_fruiting: @fruiting_bodies.size,
+              active_hyphae:  @hyphae.values.count(&:active?),
+              avg_nutrient:   avg_field(@nodes, :nutrient_level),
+              avg_strength:   avg_field(@hyphae, :strength),
+              fruiting_ready: @nodes.values.count(&:fruiting_ready?),
+              starving_nodes: @nodes.values.count(&:starving?),
+              network_health: network_health_label
             }
           end
 
